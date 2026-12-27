@@ -48,5 +48,21 @@ module tqvp_example (
 // TODO step F: ...and clears coins when the CPU writes to 0x08  -> all 5 pass
 // ---------------------------------------------------------------------------
 
+// Part A
+
+reg [7:0] coins;
+
+// Part B
+
+assign data_out = (address == 6'h0) ? {24'h0, coins} : 32'h0;
+
+assign uo_out =         coins;
+
+assign data_ready =     1'b1;
+
+assign user_interrupt = 1'b0;
+
+wire _unused = &{ui_in, data_read_n, data_in[31:8], 1'b0};
+
 
 endmodule
